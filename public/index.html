@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Solo se carga lo necesario: el sitio, GSAP (cdnjs), Google Fonts, Tag Manager/GA4 y Formspree (formulario) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.g.doubleclick.net https://www.google.com https://www.google.cl; connect-src 'self' https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; frame-src https://www.googletagmanager.com; form-action https://formspree.io; base-uri 'none'; object-src 'none'">
+<!-- Consent Mode: sin cookies de medición hasta que la persona acepte en la franja (Ley 21.719) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+var f4Consent = null; try { f4Consent = localStorage.getItem('f4-consent'); } catch (e) {}
+gtag('consent', 'default', {
+  ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+  analytics_storage: f4Consent === 'granted' ? 'granted' : 'denied', wait_for_update: 500
+});
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -350,6 +360,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     font-size: 12px; letter-spacing: .04em; color: var(--muted-light);
   }
   .pie img { width: 86px; }
+  .pie .cookie-link { all: unset; cursor: pointer; text-decoration: underline; }
+  .form-nota { font-size: 12px; color: var(--muted-light); }
+
+  /* ---------- Franja de cookies ---------- */
+  .cookies {
+    position: fixed; z-index: 62; left: 16px; bottom: 16px; max-width: 420px;
+    padding: 18px 20px; border-radius: 18px; font-size: 14px; line-height: 1.45;
+    background: rgba(11,10,10,.92); color: #fff; backdrop-filter: blur(8px); box-shadow: 0 10px 40px rgba(0,0,0,.3);
+  }
+  .cookies .acc { display: flex; gap: 10px; margin-top: 14px; }
+  .cookies button {
+    font: 500 14px/1 "Bricolage Grotesque", sans-serif; padding: 11px 18px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff;
+  }
+  .cookies button.si { background: var(--naranja); border-color: var(--naranja); }
+  @media (max-width: 760px) { .cookies { right: 16px; max-width: none; } }
   .pie .partners { display: flex; gap: 8px; flex-wrap: wrap; }
   .pie .partners span { padding: 5px 10px; border: 1px solid rgba(11,10,10,.18); border-radius: 999px; }
 
@@ -466,6 +492,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <ol></ol>
   <p class="pie">Esc para cerrar</p>
 </nav>
+
+<div class="cookies" id="cookies" role="dialog" aria-label="Cookies" hidden>
+  <p>Usamos cookies de Google Analytics para medir cómo se usa el sitio y mejorarlo. Puedes aceptarlas o rechazarlas.</p>
+  <div class="acc"><button type="button" data-c="denied">Rechazar</button><button type="button" class="si" data-c="granted">Aceptar</button></div>
+</div>
 
 <!-- El hombre que acompaña el recorrido -->
 <div class="walker" id="walker" aria-hidden="true">
@@ -653,11 +684,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <textarea name="mensaje" placeholder="¿Cuál es tu desafío de marketing?" aria-label="¿Cuál es tu desafío de marketing?" required></textarea>
         <button type="submit" class="btn" id="cta-enviar">Enviar mensaje <span>→</span></button>
         <p class="form-msg" role="status" aria-live="polite"></p>
+        <p class="form-nota">Usamos estos datos solo para responderte.</p>
       </form>
     </div>
     <footer class="pie">
       <img src="Fenomena_logo_web.png" alt="f3nômen4">
       <span>© 2026 Fenómena · Marketing Science · Chile · Colombia · Uruguay · Argentina · Ecuador</span>
+      <button type="button" class="cookie-link" id="verCookies">Cookies</button>
       <span class="partners"><span>Google Partner</span><span>Meta Business Partner</span><span>AMDD Cert.</span></span>
     </footer>
   </section>
@@ -1161,6 +1194,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })();
 </script>
 <script>
+// Franja de cookies: la elección queda guardada y actualiza Consent Mode; "Cookies" en el pie la reabre
+(() => {
+  const box = document.getElementById('cookies');
+  if (!f4Consent) box.hidden = false;
+  box.addEventListener('click', e => {
+    const v = e.target.dataset.c;
+    if (!v) return;
+    gtag('consent', 'update', { analytics_storage: v });
+    try { localStorage.setItem('f4-consent', v); } catch (err) {}
+    f4Consent = v;
+    box.hidden = true;
+  });
+  document.getElementById('verCookies').addEventListener('click', () => { box.hidden = false; });
+})();
+
 // Formulario de contacto: envío a Formspree sin salir de la página y evento generate_lead para GTM
 (() => {
   const form = document.querySelector('.contact-form');
