@@ -378,7 +378,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .cookies button.si { background: var(--naranja); border-color: var(--naranja); }
   @media (max-width: 760px) { .cookies { right: 16px; max-width: none; } }
-  .pie .partners { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pie .partners { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pie .partners img { width: auto; height: 40px; margin-left: 6px; }
   .pie .partners span { padding: 5px 10px; border: 1px solid rgba(11,10,10,.18); border-radius: 999px; }
 
   /* ---------- Móvil ---------- */
@@ -401,6 +402,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .metodo .stage, .fw .stage, .trabajo .stage { padding-top: 168px; }
     .hero-media img { object-position: 42% 50%; }
     .cierre { padding-block: 16vh 40px; }
+    .pie .partners { padding-right: 72px; } /* el hombre termina abajo a la derecha */
+    .pie .partners img { order: -1; margin-left: 0; }
     .cierre .wrap, .contact-form .row { grid-template-columns: 1fr; }
     .cierre .wrap { gap: 48px; }
     .pie { position: static; margin-top: 56px; flex-direction: column; align-items: start; }
@@ -695,7 +698,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <img src="Fenomena_logo_web.png" alt="Fenómena">
       <span>© 2026 Fenómena · Marketing Science · Chile · Colombia · Uruguay · Argentina · Ecuador</span>
       <button type="button" class="cookie-link" id="verCookies">Cookies</button>
-      <span class="partners"><span>Google Partner</span><span>Meta Business Partner</span><span>AMDD Cert.</span></span>
+      <span class="partners"><span>Google Partner</span><span>Meta Business Partner</span><img src="assets/amdd.png" alt="Socio de AMDD, Asociación de Marketing Digital y Data de Chile" title="Socio AMDD"></span>
     </footer>
   </section>
 </main>
